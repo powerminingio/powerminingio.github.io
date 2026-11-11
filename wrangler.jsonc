@@ -1,0 +1,25 @@
+// Cloudflare Worker serving the flasher at https://flasher.powermining.io
+//
+// Assets only for now: the static export in ./out (npm run build) is served as
+// static assets, with no Worker script. Deploy with `npm run deploy`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pm-flasher",
+  "compatibility_date": "2026-11-01",
+
+  "assets": {
+    "directory": "./out",
+    // Next's export writes its own 404.html; serve it for unknown paths.
+    "not_found_handling": "404-page"
+  },
+
+  // The production hostname. Cloudflare creates the DNS record and the
+  // certificate itself; the hostname must not already have a CNAME.
+  "routes": [
+    { "pattern": "flasher.powermining.io", "custom_domain": true }
+  ],
+
+  // Keep the *.workers.dev URL so a deploy can be checked before the domain
+  // goes live; set false once flasher.powermining.io is the only entry point.
+  "workers_dev": true
+}

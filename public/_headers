@@ -1,0 +1,14 @@
+# Response headers for the Cloudflare Workers deploy (wrangler.jsonc).
+# Mirrors nginx.conf, which serves the same files for the Docker image.
+
+# Hashed build assets never change under the same name.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Firmware is re-published under the same name, so it must revalidate rather
+# than serve a stale image from a cache.
+/firmware/*
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
