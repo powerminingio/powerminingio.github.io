@@ -80,7 +80,34 @@ promotion copy both files unchanged.
 most 60 s after an upload. A new build is either listed under its board, or listed under
 `rejected` with the reason (size mismatch, missing image, folder/field mismatch, …).
 
-## Example (bash, AWS CLI)
+## Publishing with the script (Linux, macOS, WSL or Windows)
+
+`scripts/publish-firmware.py` follows every rule above and checks the image before
+uploading anything. It confirms the version embedded in the image is
+`<ota_id>@<git describe>` for that board, refuses `_inject` and `_qc` folders, a dirty
+checkout and an existing version, and uploads `build.json` last.
+
+One-time setup: `python -m pip install boto3`, then set the token in the environment.
+
+```bash
+# bash / WSL
+export R2_ACCESS_KEY_ID=...  R2_SECRET_ACCESS_KEY=...
+```
+```powershell
+# PowerShell
+$env:R2_ACCESS_KEY_ID="..."; $env:R2_SECRET_ACCESS_KEY="..."
+```
+
+After `python tools/build_pipeline.py <board>` in pm-miner:
+
+```bash
+python scripts/publish-firmware.py publish pm_bitcube --repo ../pm-miner --dry-run   # check
+python scripts/publish-firmware.py publish pm_bitcube --repo ../pm-miner             # upload as beta
+python scripts/publish-firmware.py promote pm_bitcube v0.2b-750-gabc1234             # beta -> stable
+python scripts/publish-firmware.py list                                              # what is in the bucket
+```
+
+## Example without the script (bash, AWS CLI)
 
 ```bash
 BOARD=pm_bitcube
