@@ -23,7 +23,9 @@
     { "pattern": "flasher.powermining.io", "custom_domain": true }
   ],
 
-  // Keep the *.workers.dev URL so a deploy can be checked before the domain
-  // goes live; set false once flasher.powermining.io is the only entry point.
-  "workers_dev": true
+  // No *.workers.dev URL: flasher.powermining.io is the only public address.
+  // (The account's workers.dev subdomain carries a person's name.) Check a
+  // change locally with `npm run preview` before deploying.
+  "workers_dev": false,
+  "preview_urls": false
 }
