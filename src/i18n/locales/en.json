@@ -28,7 +28,8 @@
       "stopLogging": "Stop Logging",
       "downloadLogs": "Download Logs",
       "loggingDescription": "Connect your device, log the serial data and download it later on.",
-      "keepConfig": "Keep configuration"
+      "keepConfig": "Keep configuration",
+      "betaVersion": "{{version}} (beta)"
     },
     "features": {
       "title": "Key Features",
@@ -86,7 +87,8 @@
         "flashing": "Flashing",
         "done": "Done",
         "error": "Failed"
-      }
+      },
+      "checksumMismatch": "The downloaded firmware does not match its published checksum, so nothing was written to the device. Reload the page and try again."
     },
     "ble": {
       "title": "Configure over Bluetooth",

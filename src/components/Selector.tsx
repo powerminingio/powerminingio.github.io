@@ -8,9 +8,11 @@ type SelectorProps = {
   id?: string;
   /** Pass to keep the trigger in step when the selection is reset upstream. */
   value?: string;
+  /** Display text per value; a value without an entry is shown as itself. */
+  labels?: Record<string, string>;
 }
 
-export default function BoardVersionSelector({ onValueChange, disabled, placeholder = '', values = [], id, value }: SelectorProps) {
+export default function BoardVersionSelector({ onValueChange, disabled, placeholder = '', values = [], id, value, labels }: SelectorProps) {
   return (
     <Select onValueChange={onValueChange} disabled={disabled} value={value}>
       <SelectTrigger id={id}>
@@ -19,7 +21,7 @@ export default function BoardVersionSelector({ onValueChange, disabled, placehol
       <SelectContent>
         {values.map((value) => (
           <SelectItem key={value} value={value}>
-            {value}
+            {labels?.[value] ?? value}
           </SelectItem>
         ))}
       </SelectContent>

@@ -1,7 +1,8 @@
 // Cloudflare Worker serving the flasher at https://flasher.powermining.io
 //
-// Assets only for now: the static export in ./out (npm run build) is served as
-// static assets, with no Worker script. Deploy with `npm run deploy`.
+// The static export in ./out (npm run build) is served as static assets; the
+// Worker script in ./worker handles /firmware/* from R2. Deploy with
+// `npm run deploy`.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "pm-flasher",
@@ -11,11 +12,23 @@
   "account_id": "ed2617088eb7c903b59cf7133a1c67b7",
   "compatibility_date": "2026-11-01",
 
+  // Runs only for /firmware/* (run_worker_first below): serves firmware and the
+  // manifest from R2. Every other path is a static asset and never runs it.
+  "main": "./worker/index.js",
+
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/firmware/*"],
     // Next's export writes its own 404.html; serve it for unknown paths.
     "not_found_handling": "404-page"
   },
+
+  // Firmware images and their build.json, uploaded by the release pipeline
+  // (docs/publishing-firmware.md). The bucket has no public access of its own.
+  "r2_buckets": [
+    { "binding": "FIRMWARE", "bucket_name": "pm-firmware" }
+  ],
 
   // The production hostname. Cloudflare creates the DNS record and the
   // certificate itself; the hostname must not already have a CNAME.

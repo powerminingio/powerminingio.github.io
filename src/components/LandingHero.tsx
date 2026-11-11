@@ -7,7 +7,7 @@ import { ESPLoader, Transport } from 'esptool-js'
 import { md5 } from 'js-md5'
 import { useTranslation } from 'react-i18next'
 import Selector from './Selector'
-import device_data from './firmware_data.json'
+import { loadFirmwareCatalog, sha256Hex, type FirmwareDevice, type FirmwareOption } from '@/lib/firmware-catalog'
 import { Card, CardTitle, Field, Notice, Pill } from './ui/pm'
 import { FlashProgress, MacTerm, ProgressRing, type FlashPhase } from './ui/pm-flasher'
 import { terminalTheme } from '@/lib/terminal-theme'
@@ -58,6 +58,16 @@ export default function LandingHero() {
     setPlatform(detectPlatform());
   }, []);
 
+  // Loaded at runtime so a newly published build shows up without a redeploy.
+  const [devices, setDevices] = useState<FirmwareDevice[]>([])
+  useEffect(() => {
+    let cancelled = false
+    loadFirmwareCatalog().then((list) => {
+      if (!cancelled) setDevices(list)
+    })
+    return () => { cancelled = true }
+  }, []);
+
   // Deliberately keyed on isLogging alone. `t` changes identity on every
   // language switch, and including it would dispose the terminal mid-session
   // and take the scrollback with it.
@@ -87,10 +97,9 @@ export default function LandingHero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLogging]);
 
-  type Firmware = { version: string; path: string }
+  type Firmware = FirmwareOption
   type Board = { name: string; supported_firmware?: Firmware[] }
 
-  const devices = device_data.devices;
   const device: { name?: string; boards?: Board[]; supported_firmware?: Firmware[] } =
     selectedDevice !== ''
       ? devices.find(d => d.name == selectedDevice)!
@@ -106,12 +115,11 @@ export default function LandingHero() {
     ? boards.find(b => b.name == selectedBoardVersion)
     : undefined;
 
-  // Every build the flasher offers ships with the site.
   const localFirmwareOptions: Firmware[] =
     (hasBoards ? board?.supported_firmware : device.supported_firmware) ?? [];
 
-  // Every device ships exactly one pinned build today, so preselect it rather
-  // than making the version a third click that only ever has one answer.
+  // Stable builds are listed first, newest first, so this preselects the
+  // newest stable; older versions and betas stay one click away.
   useEffect(() => {
     setSelectedFirmware(localFirmwareOptions[0]?.version ?? '');
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -314,13 +322,23 @@ export default function LandingHero() {
       setPhase('downloading');
       setStatus(t('status.downloadFirmware'));
 
-      // Same-origin: the binary ships with the site, so there is no CORS hop and
-      // no third-party host in the path. Integrity comes from the deploy itself.
+      // Same-origin either way: R2 builds come through this site's Worker at
+      // /firmware/..., bundled ones are static files. No CORS hop.
       const firmwareResponse = await fetch(localFirmware.path);
       if (!firmwareResponse.ok) {
         throw new Error(`Failed to load firmware file (status ${firmwareResponse.status})`);
       }
       const firmwareArrayBuffer = await firmwareResponse.arrayBuffer();
+
+      // The manifest publishes each build's SHA-256. Refuse anything else: a
+      // truncated download, a stale cache, or a file swapped in the bucket.
+      if (localFirmware.sha256) {
+        const actual = await sha256Hex(firmwareArrayBuffer);
+        if (actual !== localFirmware.sha256) {
+          console.error(`Firmware SHA-256 mismatch: expected ${localFirmware.sha256}, got ${actual}`);
+          throw new Error(t('status.checksumMismatch'));
+        }
+      }
 
       const firmwareUint8Array = new Uint8Array(firmwareArrayBuffer)
 
@@ -556,6 +574,10 @@ export default function LandingHero() {
                   placeholder={t('hero.selectFirmware')}
                   value={selectedFirmware}
                   values={localFirmwareOptions.map(f => f.version)}
+                  labels={Object.fromEntries(localFirmwareOptions.map(f => [
+                    f.version,
+                    f.channel === 'beta' ? t('hero.betaVersion', { version: f.version }) : f.version,
+                  ]))}
                   onValueChange={setSelectedFirmware}
                   disabled={isConnecting || isFlashing}
                 />

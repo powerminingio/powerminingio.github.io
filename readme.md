@@ -3,7 +3,7 @@
 Flash firmware onto your miner and set it up, straight from the browser. No drivers, no
 installer.
 
-**Live at <https://powerminingio.github.io/>.**
+**Live at <https://flasher.powermining.io>.**
 
 The repository is named `powerminingio.github.io` because that is what GitHub requires
 to serve an organisation's Pages site from the root rather than a `/repo-name/` subpath.
@@ -41,8 +41,20 @@ npm run build        # static export into ./out
 npm start            # serve the built ./out locally
 ```
 
-The production site is the static export in `out/`, published to GitHub Pages — there is no Node
-server in production.
+The production site is the static export in `out/`, served as static assets by a Cloudflare
+Worker (`wrangler.jsonc`) — there is no Node server in production. Deploy with `npm run deploy`
+(needs `npx wrangler login` to the Cloudflare account in `wrangler.jsonc`).
+
+### Firmware
+
+The flasher lists firmware from `/firmware/manifest.json`, which the Worker (`worker/index.js`)
+builds from the `pm-firmware` R2 bucket. Publishing a build is an upload; the site is not
+redeployed. The upload contract is [docs/publishing-firmware.md](docs/publishing-firmware.md).
+Until R2 holds a build, the flasher falls back to the images bundled in `public/firmware/`
+(listed in `src/components/firmware_data.json`).
+
+`npm run preview` runs the site and the Worker locally against a simulated bucket; fill it with
+`npx wrangler r2 object put --local pm-firmware/<key> --file <file>`.
 
 ### Run locally with Docker
 
