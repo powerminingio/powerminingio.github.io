@@ -5,6 +5,10 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "pm-flasher",
+  // The Cloudflare account that holds the powermining.io zone. Pinned so a
+  // login with access to several accounts can never deploy anywhere else (a
+  // custom domain only works from the zone's own account).
+  "account_id": "ed2617088eb7c903b59cf7133a1c67b7",
   "compatibility_date": "2026-11-01",
 
   "assets": {
