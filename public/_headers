@@ -5,10 +5,5 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Firmware is re-published under the same name, so it must revalidate rather
-# than serve a stale image from a cache.
-/firmware/*
-  Cache-Control: no-cache
-
 /*
   X-Content-Type-Options: nosniff

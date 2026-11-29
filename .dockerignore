@@ -13,6 +13,3 @@ out
 .vscode
 .idea
 .DS_Store
-
-# public/ is deliberately NOT ignored: the firmware binaries live there and the
-# dev server has to serve them.

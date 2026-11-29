@@ -4,7 +4,7 @@
 #   docker build . --target dev     -> development: Next dev server with hot reload (~830 MB)
 #
 # Production is a static export (next.config.js sets output: 'export'), exactly
-# what GitHub Pages serves — there is no Node server in production, and
+# what Cloudflare serves — there is no Node server in production, and
 # `next start` cannot work here.
 
 # node:20 went end of life on 2026-04-30; 24 is Active LTS.

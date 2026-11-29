@@ -28,7 +28,8 @@
       "stopLogging": "Stop Logging",
       "downloadLogs": "Download Logs",
       "loggingDescription": "Connect your device, log the serial data and download it later on.",
-      "keepConfig": "Keep configuration"
+      "keepConfig": "Keep configuration",
+      "firmwareListUnavailable": "Could not load the firmware list. Check your connection and reload the page."
     },
     "features": {
       "title": "Key Features",
@@ -71,6 +72,7 @@
       "success": "Flashing completed successfully! Device has been restarted.",
       "resetHint": "If the miner doesn't come back on its own, unplug it and plug it back in.",
       "loggingStarted": "Serial logging started...",
+      "checksumMismatch": "The downloaded firmware does not match its published checksum, so nothing was written. Please try again.",
       "nvsNotFound": "Could not read the partition layout from this firmware, so your configuration cannot be preserved. Untick \"Keep configuration\" to flash anyway.",
       "connectionFailed": "Could not connect to the device",
       "disconnectError": "Could not disconnect cleanly",
