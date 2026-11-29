@@ -43,7 +43,7 @@ const load = () => {
       },
     })
     check('one device per board with builds, sorted by name',
-      JSON.stringify(devices.map((d) => d.name)) === '["Aura Duo Parasite","Bitcube","new_board"]',
+      JSON.stringify(devices.map((d) => d.name)) === '["Aura Duo","Bitcube","new_board"]',
       JSON.stringify(devices.map((d) => d.name)))
     const bitcube = devices.find((d) => d.name === 'Bitcube')
     check('builds keep the manifest order, newest first',

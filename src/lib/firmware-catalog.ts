@@ -8,11 +8,12 @@
  */
 export const MANIFEST_URL = 'https://firmware.powermining.io/manifest.json'
 
-// Display names for the boards pm-miner releases. A board missing here is shown
-// by its id, so a newly released board is never hidden.
+// Display names for the boards pm-miner releases, as their board YAML presents
+// the product to people (board.product_name, else board.description). A board
+// missing here is shown by its id, so a newly released board is never hidden.
 const DEVICE_NAMES: Record<string, string> = {
   pm_bitcube: 'Bitcube',
-  aura_duo_parasite: 'Aura Duo Parasite',
+  aura_duo_parasite: 'Aura Duo',
 }
 
 export type FirmwareOption = { version: string; path: string; sha256: string }
