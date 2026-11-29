@@ -3,11 +3,7 @@
 Flash firmware onto your miner and set it up, straight from the browser. No drivers, no
 installer.
 
-**Live at <https://powerminingio.github.io/>.**
-
-The repository is named `powerminingio.github.io` because that is what GitHub requires
-to serve an organisation's Pages site from the root rather than a `/repo-name/` subpath.
-The name describes where the site is published, not what the project is.
+**Live at <https://flasher.powermining.io>.**
 
 ## 1. Flash firmware
 
@@ -41,12 +37,28 @@ npm run build        # static export into ./out
 npm start            # serve the built ./out locally
 ```
 
-The production site is the static export in `out/`, published to GitHub Pages — there is no Node
-server in production.
+The production site is the static export in `out/`, served by Cloudflare Workers static assets
+(`wrangler.jsonc`) — there is no Node server in production. Every push to `main` deploys it
+(`.forgejo/workflows/deploy.yml`, with the repository secret `CLOUDFLARE_API_TOKEN`);
+`npm run deploy` does the same by hand after `npx wrangler login`.
+
+### Firmware
+
+The site carries no firmware. It reads `https://firmware.powermining.io/manifest.json` at runtime
+(`src/lib/firmware-catalog.ts`) and downloads the images from the same host: the R2 bucket
+`pm-firmware` behind Cloudflare's CDN. pm-miner's release workflow fills both. A `v*` tag builds
+every board whose YAML sets `board.release: true`, uploads `<tag>/<board>.bin` and lists it first
+in the manifest (pm-miner `BUILD.md` section 8), so a release appears here without a redeploy.
+The browser checks each download against the manifest's SHA-256 before flashing.
+
+Device names come from `DEVICE_NAMES` in `src/lib/firmware-catalog.ts`; a released board missing
+there is shown by its id. `npm run dev` loads the live manifest (the bucket's CORS policy allows
+`localhost:3000` and `localhost:8787`). `node scripts/check-firmware-catalog.js` checks the
+manifest parsing.
 
 ### Run locally with Docker
 
-Two targets. The default builds the production site — the same static export GitHub Pages
+Two targets. The default builds the production site — the same static export Cloudflare
 serves, behind nginx, with no Node runtime in the image:
 
 ```bash
