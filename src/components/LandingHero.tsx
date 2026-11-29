@@ -13,7 +13,7 @@ import { FlashProgress, MacTerm, ProgressRing, type FlashPhase } from './ui/pm-f
 import { terminalTheme } from '@/lib/terminal-theme'
 import { detectPlatform, type PlatformInfo } from '@/lib/platform'
 import { requestSerialPort } from '@/lib/serial'
-import { findNvsRegion } from '@/lib/partitions'
+import { findNvsRegion, TABLE_OFFSET, TABLE_SIZE } from '@/lib/partitions'
 import { resetIntoApp } from '@/lib/reset'
 import BleConfigurator from './BleConfigurator'
 
@@ -344,19 +344,34 @@ export default function LandingHero() {
 
       const firmwareUint8Array = new Uint8Array(firmwareArrayBuffer)
 
-      setPhase('flashing')
-      setPercent(0)
-      setStatus(t('status.flashing', { percent: 0 }))
-
       // Where NVS sits differs per board, so read it from the partition table
       // this very image carries rather than assuming a fixed offset and size.
-      const nvs = keepConfig ? findNvsRegion(firmwareUint8Array) : null;
+      let nvs = keepConfig ? findNvsRegion(firmwareUint8Array) : null;
 
       if (keepConfig && nvs === null) {
         // Writing the whole image here would erase the settings the user just
         // asked to keep, so stop instead and say why.
         throw new Error(t('status.nvsNotFound'));
       }
+
+      // Keeping NVS is safe only when the miner already has this NVS layout.
+      // On an older partition table (or none) part of the image's NVS range
+      // held something else, such as the old otadata, so the miner must be
+      // flashed whole (pm-miner BUILD.md section 5): warn, and write nothing
+      // unless the user agrees to the settings being reset.
+      if (nvs) {
+        const current = findNvsRegion(await loader.readFlash(TABLE_OFFSET, TABLE_SIZE), 0);
+        if (current?.offset !== nvs.offset || current?.size !== nvs.size) {
+          if (!window.confirm(t('status.layoutChanged'))) {
+            throw new Error(t('status.layoutChangeDeclined'));
+          }
+          nvs = null;
+        }
+      }
+
+      setPhase('flashing')
+      setPercent(0)
+      setStatus(t('status.flashing', { percent: 0 }))
 
       let parts;
 

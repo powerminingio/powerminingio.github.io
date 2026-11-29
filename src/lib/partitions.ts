@@ -10,8 +10,8 @@
  */
 
 /** The partition table always lives at 0x8000, and may run to 0x9000. */
-const TABLE_OFFSET = 0x8000
-const TABLE_END = 0x9000
+export const TABLE_OFFSET = 0x8000
+export const TABLE_SIZE = 0x1000
 
 const ENTRY_SIZE = 32
 const ENTRY_MAGIC = [0xaa, 0x50]
@@ -25,14 +25,17 @@ export interface PartitionRegion {
 }
 
 /**
- * Locate the NVS partition, or null when the image has no readable table.
+ * Locate the NVS partition, or null when there is no readable table.
+ *
+ * `image` is a whole flash image (the table at TABLE_OFFSET) or, with
+ * `tableStart` 0, the table alone as read back from a device.
  *
  * Entries are 32 bytes: magic(2) type(1) subtype(1) offset(4 LE) size(4 LE)
  * label(16) flags(4). The table ends at the first entry without the magic,
  * which is also where ESP-IDF's trailing 0xEBEB MD5 entry sits.
  */
-export function findNvsRegion(image: Uint8Array): PartitionRegion | null {
-  for (let at = TABLE_OFFSET; at + ENTRY_SIZE <= TABLE_END; at += ENTRY_SIZE) {
+export function findNvsRegion(image: Uint8Array, tableStart = TABLE_OFFSET): PartitionRegion | null {
+  for (let at = tableStart; at + ENTRY_SIZE <= tableStart + TABLE_SIZE; at += ENTRY_SIZE) {
     if (at + ENTRY_SIZE > image.length) return null
     if (image[at] !== ENTRY_MAGIC[0] || image[at + 1] !== ENTRY_MAGIC[1]) return null
 
