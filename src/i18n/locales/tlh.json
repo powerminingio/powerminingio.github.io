@@ -148,6 +148,11 @@
             "ERROR_PERSIST_FAILED": "nugh rI' choqlaHbe' jan"
         }
     },
+    "studio": {
+      "title": "HaSta Widget yIchel",
+      "description": "Bitcube Daghaj'a'? Widget Studio'Daq HaStaDaj Widget yIchenmoH, ghIq Bitcube SeHlaw'Daq yInge'qa': Settings → Widgets.",
+      "open": "Widget Studio yIpoSmoH"
+    },
     "errors": {
         "browserCompatibility": {
             "title": "jan vItlhqa'laHbe' browservam",

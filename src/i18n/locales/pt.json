@@ -148,6 +148,11 @@
       "ERROR_PERSIST_FAILED": "O minerador não conseguiu salvar as configurações"
     }
   },
+  "studio": {
+    "title": "Adicionar widgets ao ecrã",
+    "description": "Tem um Bitcube? Crie widgets para o ecrã dele no Widget Studio e depois carregue-os no painel do Bitcube em Definições → Widgets.",
+    "open": "Abrir o Widget Studio"
+  },
   "errors": {
     "browserCompatibility": {
       "title": "Este navegador não consegue gravar seu minerador",

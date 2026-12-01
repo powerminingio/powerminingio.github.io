@@ -148,6 +148,11 @@
       "ERROR_PERSIST_FAILED": "Minerul nu a putut salva setările"
     }
   },
+  "studio": {
+    "title": "Adaugă widgeturi pe ecran",
+    "description": "Ai un Bitcube? Creează widgeturi pentru ecranul lui în Widget Studio, apoi încarcă-le din panoul Bitcube, la Setări → Widgeturi.",
+    "open": "Deschide Widget Studio"
+  },
   "errors": {
     "browserCompatibility": {
       "title": "Acest browser nu poate programa minerul tău",

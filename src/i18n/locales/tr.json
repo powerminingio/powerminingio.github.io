@@ -148,6 +148,11 @@
       "ERROR_PERSIST_FAILED": "Madenci cihazı ayarları kaydedemedi"
     }
   },
+  "studio": {
+    "title": "Ekran widget'ları ekleyin",
+    "description": "Bitcube'unuz mu var? Ekranı için Widget Studio'da widget'lar tasarlayın, ardından bunları Bitcube panelinde Ayarlar → Widget'lar bölümünden yükleyin.",
+    "open": "Widget Studio'yu aç"
+  },
   "errors": {
     "browserCompatibility": {
       "title": "Bu tarayıcı madenci cihazınızı formatlayamıyor",

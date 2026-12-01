@@ -148,6 +148,11 @@
       "ERROR_PERSIST_FAILED": "Mineru sa nepodarilo uložiť nastavenia"
     }
   },
+  "studio": {
+    "title": "Pridajte widgety na obrazovku",
+    "description": "Máte Bitcube? Navrhnite widgety pre jeho obrazovku vo Widget Studiu a potom ich nahrajte v paneli Bitcube v časti Nastavenia → Widgety.",
+    "open": "Otvoriť Widget Studio"
+  },
   "errors": {
     "browserCompatibility": {
       "title": "Tento prehliadač nedokáže aktualizovať Váš miner",

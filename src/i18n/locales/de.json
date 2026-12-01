@@ -148,6 +148,11 @@
         "ERROR_PERSIST_FAILED": "Der Miner konnte die Einstellungen nicht speichern"
       }
     },
+    "studio": {
+      "title": "Bildschirm-Widgets hinzufügen",
+      "description": "Du hast einen Bitcube? Gestalte im Widget Studio Widgets für seinen Bildschirm und lade sie dann im Dashboard des Bitcube unter Einstellungen → Widgets hoch.",
+      "open": "Widget Studio öffnen"
+    },
     "errors": {
       "browserCompatibility": {
         "title": "Dieser Browser kann deinen Miner nicht flashen",

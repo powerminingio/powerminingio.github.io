@@ -28,6 +28,13 @@ a few seconds.
 Needs Web Bluetooth: Chrome or Edge on Windows, macOS, ChromeOS or Android. On Linux it is behind
 `chrome://flags/#enable-experimental-web-platform-features`.
 
+## 3. Make screen widgets
+
+Bitcube only. The card links to Widget Studio (<https://studio.powermining.io>), where owners
+design widgets for the Bitcube's screen and export a `.bcw` file to upload on the Bitcube's
+dashboard under Settings, Widgets. The card is always shown: the flasher cannot tell which
+miner the user has.
+
 ## Development
 
 ```bash

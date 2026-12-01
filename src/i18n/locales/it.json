@@ -148,6 +148,11 @@
             "ERROR_PERSIST_FAILED": "Il miner non è riuscito a salvare le impostazioni"
         }
     },
+    "studio": {
+      "title": "Aggiungi widget allo schermo",
+      "description": "Hai un Bitcube? Crea i widget per il suo schermo in Widget Studio, poi caricali dalla dashboard del Bitcube in Impostazioni → Widget.",
+      "open": "Apri Widget Studio"
+    },
     "errors": {
         "browserCompatibility": {
             "title": "Questo browser non può flashare il tuo miner",

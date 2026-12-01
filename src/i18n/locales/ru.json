@@ -148,6 +148,11 @@
       "ERROR_PERSIST_FAILED": "Майнер не смог сохранить настройки"
     }
   },
+  "studio": {
+    "title": "Добавьте виджеты на экран",
+    "description": "Есть Bitcube? Создайте виджеты для его экрана в Widget Studio, затем загрузите их в панели Bitcube: Настройки → Виджеты.",
+    "open": "Открыть Widget Studio"
+  },
   "errors": {
     "browserCompatibility": {
       "title": "Этот браузер не может прошить твой майнер",

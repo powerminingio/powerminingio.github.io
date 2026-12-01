@@ -16,6 +16,7 @@ import { requestSerialPort } from '@/lib/serial'
 import { findNvsRegion, TABLE_OFFSET, TABLE_SIZE } from '@/lib/partitions'
 import { resetIntoApp } from '@/lib/reset'
 import BleConfigurator from './BleConfigurator'
+import WidgetStudio from './WidgetStudio'
 
 import { Terminal } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
@@ -666,7 +667,10 @@ export default function LandingHero() {
             )}
           </Card>
 
-          <BleConfigurator step={2} available={platform.bluetooth} os={platform.os} />
+          <div className="flex w-full max-w-[330px] flex-col gap-6 lg:max-w-[400px]">
+            <BleConfigurator step={2} available={platform.bluetooth} os={platform.os} />
+            <WidgetStudio step={3} />
+          </div>
         </div>
 
         {isLogging && (
