@@ -1,16 +1,17 @@
 /*
  * Who can actually flash, and what to tell everyone else.
  *
- * The gate is deliberately narrower than the Web Serial spec. caniuse says the
- * API also exists in Firefox 151+ and Chrome for Android 154+, but esptool-js
- * documents only Chrome and Edge on the desktop — Firefox fails mid-transfer in
- * practice. So we require a Chromium engine and treat the presence of
- * `navigator.serial` as necessary, not sufficient.
+ * On the desktop the gate is feature detection: any browser with
+ * `navigator.serial` flashes. As of December 2026 that is every Chromium
+ * browser and Firefox 151+ (May 2026); Safari has none. Firefox's snap build,
+ * Ubuntu's default, exposes the API but its sandbox cannot open /dev/tty*
+ * (Mozilla bug 2038075), hence `snapCaveat`.
  *
- * Android is served through web-serial-polyfill over WebUSB, which is the path
- * esptool-js documents for it, rather than through Chrome 154's native Web
- * Serial — same reasoning as Firefox: the library is written against the one
- * and not the other.
+ * Android is served through web-serial-polyfill over WebUSB, the path
+ * esptool-js documents for it. Chrome 148 added native Web Serial on Android,
+ * but it lists only ports the device is configured to expose (Android 17's
+ * serial API), so on most phones `navigator.serial` exists and finds nothing.
+ * esp-web-tools made the same choice.
  */
 
 export type OS = 'windows' | 'macos' | 'linux' | 'chromeos' | 'android' | 'ios' | 'unknown'
@@ -37,11 +38,15 @@ export interface PlatformInfo {
    * would wrongly block flashing there.
    */
   bluetooth: boolean
+  /**
+   * Firefox on Linux, which may be the snap build whose sandbox hides every
+   * serial port (Mozilla bug 2038075). The page cannot tell snap from deb.
+   */
+  snapCaveat: boolean
 }
 
 /** `navigator.userAgentData` is Chromium-only and absent from the DOM lib. */
 interface UAData {
-  brands?: Array<{ brand: string; version: string }>
   platform?: string
   mobile?: boolean
 }
@@ -84,21 +89,6 @@ function detectOS(ua: string, uaData?: UAData): OS {
   return 'unknown'
 }
 
-function isChromium(ua: string, uaData?: UAData): boolean {
-  // Positive signal first: every Chromium build lists a "Chromium" brand, and
-  // Firefox and Safari do not implement userAgentData at all.
-  if (uaData?.brands?.some((b) => b.brand === 'Chromium' || b.brand === 'Google Chrome')) {
-    return true
-  }
-
-  // No brands, or a build that withholds them — fall back to the UA string
-  // rather than rejecting, so a working Chromium browser is never turned away.
-  // The iOS browsers below carry Chrome-ish tokens while running WebKit, which
-  // has no Web Serial at all, so they are excluded by name.
-  if (/CriOS|FxiOS|EdgiOS|OPiOS|SamsungBrowser|Firefox\//i.test(ua)) return false
-  return /Chrome\/|Chromium\//i.test(ua)
-}
-
 function hasWebSerial(): boolean {
   // @types/w3c-web-serial declares navigator.serial as always present, so a
   // property test would be narrowed away at compile time. `in` survives it.
@@ -113,10 +103,7 @@ function hasWebBluetooth(): boolean {
   return 'bluetooth' in navigator
 }
 
-function detectSerial(os: OS, chromium: boolean): SerialSupport {
-  if (!chromium) return null
-  // WebKit powers every browser on iOS and implements neither API.
-  if (os === 'ios') return null
+function detectSerial(os: OS): SerialSupport {
   // The polyfill speaks USB CDC-ACM, so it reaches ESP32-S3/C3 native USB but
   // not the CH340 and CP2102 bridges, whose vendor-specific interfaces WebUSB
   // will not enumerate.
@@ -128,7 +115,7 @@ export function detectPlatform(): PlatformInfo {
   const uaData = readUAData()
   const ua = navigator.userAgent
   const os = detectOS(ua, uaData)
-  const serial = detectSerial(os, isChromium(ua, uaData))
+  const serial = detectSerial(os)
 
   // First match wins, so the message names the most fundamental problem: an
   // http:// page cannot reach a port no matter which browser is open. A phone
@@ -142,5 +129,12 @@ export function detectPlatform(): PlatformInfo {
         ? 'mobile'
         : 'engine'
 
-  return { os, osLabel: OS_LABELS[os], serial, blocker, bluetooth: hasWebBluetooth() }
+  return {
+    os,
+    osLabel: OS_LABELS[os],
+    serial,
+    blocker,
+    bluetooth: hasWebBluetooth(),
+    snapCaveat: os === 'linux' && /Firefox\//.test(ua),
+  }
 }

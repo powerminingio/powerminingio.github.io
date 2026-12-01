@@ -13,6 +13,7 @@
     "description": "Önce yazılımı yükleyin, sonra Wi-Fi ve havuzunuzu ayarlayın — hepsi tarayıcıdan.",
     "flashTitle": "Yazılımı yükle",
     "flashDescription": "Cihazınızı bağlayın, yazılımı seçin ve yükleyin. Kurulum gerekmez.",
+    "firefoxSnapHint": "Snap olarak kurulan Firefox (Ubuntu'da varsayılan) henüz USB bağlantı noktalarını göremiyor. Hiçbir bağlantı noktası görünmüyorsa Chrome'u veya doğrudan Mozilla'dan (.deb ya da indirme) Firefox'u kullanın.",
     "getStarted": "Başlayın",
     "connect": "Bağla",
     "disconnect": "Bağlantıyı Kes",
@@ -156,7 +157,7 @@
   "errors": {
     "browserCompatibility": {
       "title": "Bu tarayıcı madenci cihazınızı formatlayamıyor",
-      "description": "Formatlama, madenci cihazınızla USB üzerinden iletişim kurar; bu tarayıcı bunu desteklemiyor. {{os}} üzerinde Chrome, Edge ve Brave çalışır.",
+      "description": "Formatlama, madenci cihazınızla USB üzerinden iletişim kurar; bu tarayıcı bunu desteklemiyor. {{os}} üzerinde Chrome, Edge, Brave ve Firefox 151 veya üzeri çalışır.",
       "mobile": "Formatlama telefonlarda veya tabletlerde desteklenmiyor. Lütfen bu sayfayı Windows, macOS, Linux veya ChromeOS bilgisayarda açın.",
       "insecure": "Bu sayfanın madenci cihazınıza ulaşabilmesi için HTTPS üzerinden sunulması gerekir. Sayfayı https:// adresinden açın veya yerel geliştirme için http://localhost kullanın.",
       "getBrowser": "Desteklenen bir tarayıcı indirin:",

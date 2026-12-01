@@ -13,6 +13,7 @@
     "description": "Programează software-ul, apoi configurează Wi-Fi și pool-ul — totul din browser.",
     "flashTitle": "Programează software",
     "flashDescription": "Conectează minerul, alege software-ul și pornește programarea. Nimic de instalat.",
+    "firefoxSnapHint": "Firefox instalat ca snap (implicit în Ubuntu) nu vede încă porturile USB. Dacă nu apare niciun port, folosește Chrome sau Firefox direct de la Mozilla (.deb sau descărcare).",
     "getStarted": "Pornește",
     "connect": "Conectează",
     "disconnect": "Deconecteză",
@@ -156,7 +157,7 @@
   "errors": {
     "browserCompatibility": {
       "title": "Acest browser nu poate programa minerul tău",
-      "description": "Programarea comunică cu minerul tău prin USB, lucru pe care acest browser nu îl suportă. Chrome, Edge și Brave funcționează pe {{os}}.",
+      "description": "Programarea comunică cu minerul tău prin USB, lucru pe care acest browser nu îl suportă. Chrome, Edge, Brave și Firefox 151 sau mai nou funcționează pe {{os}}.",
       "mobile": "Programarea nu este suportată pe telefoane sau tablete. Te rugăm să deschizi această pagină pe un computer cu Windows, macOS, Linux sau ChromeOS.",
       "insecure": "Această pagină trebuie servită prin HTTPS pentru a putea ajunge la minerul tău. Deschide-o la adresa ei https:// sau folosește http://localhost pentru dezvoltare locală.",
       "getBrowser": "Descarcă un browser compatibil:",

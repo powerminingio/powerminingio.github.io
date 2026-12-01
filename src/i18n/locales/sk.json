@@ -13,6 +13,7 @@
     "description": "Aktualizujte firmware a potom nastavte Wi-Fi a Váš pool — všetko v prehliadači.",
     "flashTitle": "Aktualizácia firmware",
     "flashDescription": "Pripojte miner, vyberte firmware a spustite aktualizáciu. Nič netreba inštalovať.",
+    "firefoxSnapHint": "Firefox nainštalovaný ako snap (predvolený v Ubuntu) zatiaľ nevidí porty USB. Ak sa žiadny port nezobrazí, použite Chrome alebo Firefox priamo od Mozilly (.deb alebo stiahnutie).",
     "getStarted": "Začíname",
     "connect": "Pripojiť",
     "disconnect": "Odpojiť",
@@ -156,7 +157,7 @@
   "errors": {
     "browserCompatibility": {
       "title": "Tento prehliadač nedokáže aktualizovať Váš miner",
-      "description": "Aktualizácia komunikuje s Vaším minerom cez USB, čo tento prehliadač nepodporuje. Chrome, Edge a Brave fungujú na {{os}}.",
+      "description": "Aktualizácia komunikuje s Vaším minerom cez USB, čo tento prehliadač nepodporuje. Chrome, Edge, Brave a Firefox 151 alebo novší fungujú na {{os}}.",
       "mobile": "Aktualizácia nie je podporovaná na telefónoch ani tabletoch. Otvorte túto stránku na počítači s Windows, macOS, Linux alebo ChromeOS.",
       "insecure": "Táto stránka musí byť poskytovaná cez HTTPS, aby sa dostala k Vášmu mineru. Otvorte ju na jej https:// adrese alebo použite http://localhost pre lokálny vývoj.",
       "getBrowser": "Stiahnuť podporovaný prehliadač:",

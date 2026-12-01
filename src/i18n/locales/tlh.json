@@ -13,6 +13,7 @@
         "description": "ngoq yIghItlhqa', ghIq Wi-Fi pool je yIchoH — Hoch browserDaq.",
         "flashTitle": "ngoq ghItlhqa'",
         "flashDescription": "jan yIchel, ngoq yIwIv 'ej yIghItlhqa'. nIS pagh luch.",
+        "firefoxSnapHint": "Firefox snap (Ubuntu motlh) USB 'ay' leghlaHbe' DaH. 'ay' Daleghbe'chugh, Chrome yIlo' pagh Mozilla Firefox (.deb) yIlo'.",
         "getStarted": "ghItlhchoH",
         "connect": "chel",
         "disconnect": "teq",
@@ -156,7 +157,7 @@
     "errors": {
         "browserCompatibility": {
             "title": "jan vItlhqa'laHbe' browservam",
-            "description": "USB lo'taHvIS jan tlhob tlhqa'wI'; browservam tlhobvam qotlhbe'. {{os}}Daq Qap Chrome, Edge, Brave je.",
+            "description": "USB lo'taHvIS jan tlhob tlhqa'wI'; browservam tlhobvam qotlhbe'. {{os}}Daq Qap Chrome, Edge, Brave, Firefox 151 (pagh chu'qu') je.",
             "mobile": "De'wI'Hom tablet joq lo'laHbe'. De'wI' Windows, macOS, Linux, ChromeOS joq yIlo'.",
             "insecure": "jan Sambe' HTTPS lo'be'bogh ghItlh. https:// Daq yIpoSmoH, pagh http://localhost yIlo'.",
             "getBrowser": "browser qotlhbogh yIHot:",

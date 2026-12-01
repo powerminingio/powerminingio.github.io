@@ -13,6 +13,7 @@
     "description": "Grave o firmware e depois configure o Wi-Fi e seu pool — tudo pelo navegador.",
     "flashTitle": "Gravar firmware",
     "flashDescription": "Conecte seu minerador, escolha o firmware e grave. Nada para instalar.",
+    "firefoxSnapHint": "O Firefox instalado como snap (padrão no Ubuntu) ainda não enxerga portas USB. Se nenhuma porta aparecer, use o Chrome ou o Firefox direto da Mozilla (.deb ou download).",
     "getStarted": "Começar",
     "connect": "Conectar",
     "disconnect": "Desconectar",
@@ -156,7 +157,7 @@
   "errors": {
     "browserCompatibility": {
       "title": "Este navegador não consegue gravar seu minerador",
-      "description": "A gravação se comunica com seu minerador via USB, algo que este navegador não suporta. Chrome, Edge e Brave funcionam no {{os}}.",
+      "description": "A gravação se comunica com seu minerador via USB, algo que este navegador não suporta. Chrome, Edge, Brave e Firefox 151 ou mais recente funcionam no {{os}}.",
       "mobile": "A gravação não é suportada em celulares ou tablets. Abra esta página em um computador Windows, macOS, Linux ou ChromeOS.",
       "insecure": "Esta página precisa ser servida por HTTPS para alcançar seu minerador. Abra-a no endereço https:// ou use http://localhost para desenvolvimento local.",
       "getBrowser": "Baixe um navegador compatível:",

@@ -13,8 +13,9 @@ Tick **Keep configuration** to preserve the miner's existing Wi-Fi and pool sett
 partition is read from the firmware image's own partition table and skipped, so nothing is
 assumed about where it sits.
 
-Needs a Chromium-based browser (Chrome, Edge, Brave) on Windows, macOS, Linux or ChromeOS —
-Web Serial is not available in Firefox or on iOS. Android works over WebUSB.
+Needs Web Serial: Chrome, Edge, Brave or Firefox 151+ on Windows, macOS, Linux or ChromeOS.
+Firefox's snap build (Ubuntu's default) cannot reach serial ports yet (Mozilla bug 2038075); the
+page says so to Firefox on Linux. Android works in Chrome over WebUSB. Safari and iOS cannot flash.
 
 ## 2. Configure over Bluetooth
 

@@ -13,6 +13,7 @@
       "description": "Flash the firmware, then configure Wi-Fi and your pool — all from the browser.",
       "flashTitle": "Flash firmware",
       "flashDescription": "Connect your miner, pick the firmware and flash it. Nothing to install.",
+      "firefoxSnapHint": "Firefox installed as a snap (Ubuntu's default) can't see USB ports yet. If no port appears, use Chrome, or Firefox from Mozilla's own .deb or download.",
       "getStarted": "Get Started",
       "connect": "Connect",
       "disconnect": "Disconnect",
@@ -160,7 +161,7 @@
     "errors": {
       "browserCompatibility": {
         "title": "This browser can't flash your miner",
-        "description": "Flashing talks to your miner over USB, which this browser doesn't support. Chrome, Edge and Brave on {{os}} all work.",
+        "description": "Flashing talks to your miner over USB, which this browser doesn't support. Chrome, Edge, Brave and Firefox 151 or later on {{os}} all work.",
         "mobile": "Flashing isn't supported on phones or tablets. Please open this page on a Windows, macOS, Linux or ChromeOS computer.",
         "insecure": "This page has to be served over HTTPS before it can reach your miner. Open it at its https:// address, or use http://localhost for local development.",
         "getBrowser": "Get a supported browser:",

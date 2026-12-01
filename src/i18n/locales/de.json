@@ -13,6 +13,7 @@
       "description": "Flashe die Firmware und richte dann WLAN und deinen Pool ein — alles im Browser.",
       "flashTitle": "Firmware flashen",
       "flashDescription": "Verbinde deinen Miner, wähle die Firmware und flashe sie. Keine Installation nötig.",
+      "firefoxSnapHint": "Firefox als Snap (Standard unter Ubuntu) sieht noch keine USB-Ports. Erscheint kein Port, nimm Chrome oder Firefox direkt von Mozilla (.deb oder Download).",
       "getStarted": "Anleitung",
       "connect": "Verbinden",
       "disconnect": "Trennen",
@@ -156,7 +157,7 @@
     "errors": {
       "browserCompatibility": {
         "title": "Dieser Browser kann deinen Miner nicht flashen",
-        "description": "Zum Flashen muss der Browser über USB mit deinem Miner sprechen — das unterstützt dieser Browser nicht. Chrome, Edge und Brave funktionieren auf {{os}}.",
+        "description": "Zum Flashen muss der Browser über USB mit deinem Miner sprechen — das unterstützt dieser Browser nicht. Chrome, Edge, Brave und Firefox ab Version 151 funktionieren auf {{os}}.",
         "mobile": "Flashen wird auf Smartphones und Tablets nicht unterstützt. Bitte öffne diese Seite auf einem Windows-, macOS-, Linux- oder ChromeOS-Computer.",
         "insecure": "Diese Seite muss über HTTPS ausgeliefert werden, um deinen Miner zu erreichen. Öffne sie über ihre https://-Adresse oder nutze http://localhost für die lokale Entwicklung.",
         "getBrowser": "Unterstützten Browser herunterladen:",

@@ -21,12 +21,13 @@ import WidgetStudio from './WidgetStudio'
 import { Terminal } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
 
-// esptool-js documents Chrome and Edge; Brave is the same engine and a common
-// choice among miners. Firefox is deliberately absent — see src/lib/platform.ts.
+// Browsers with Web Serial on the desktop (src/lib/platform.ts). Brave is a
+// common choice among miners; Firefox needs 151 or later.
 const SUPPORTED_BROWSERS = [
   { name: 'Google Chrome', url: 'https://www.google.com/chrome/' },
   { name: 'Microsoft Edge', url: 'https://www.microsoft.com/edge/download' },
   { name: 'Brave', url: 'https://brave.com/download/' },
+  { name: 'Mozilla Firefox', url: 'https://www.firefox.com/' },
 ]
 
 export default function LandingHero() {
@@ -554,6 +555,12 @@ export default function LandingHero() {
               {isConnected ? t('hero.disconnect') : t('hero.connect')}
               <Usb />
             </Button>
+
+            {platform.snapCaveat && !isConnected && (
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                {t('hero.firefoxSnapHint')}
+              </p>
+            )}
 
             <Field label={t('hero.deviceLabel')} htmlFor="device">
               <Selector
